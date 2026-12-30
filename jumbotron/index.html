@@ -91,7 +91,7 @@ header strong{font:2.93vw 'Racing Sans One',Arial;letter-spacing:-.035em}
 header img{filter:drop-shadow(0 4px 9px #0009)}
 #phase{color:#ff9956}
 nav{right:14vw;top:3.5vh}
-main:not(:has(.hero)){background:radial-gradient(ellipse at 50% 60%,#011127d9 8%,#05102799 55%,#041529e8),linear-gradient(0deg,#081a31 0%,transparent 58%),url(game-night-3.jpg) center/cover}
+main:not(:has(.hero)){background:radial-gradient(ellipse at 50% 60%,#011127d9 8%,#05102799 55%,#041529e8),linear-gradient(0deg,#081a31 0%,transparent 58%),url(broncos-watch.jpg) center/cover}
 .match{background:linear-gradient(108deg,#f75314ba 0 24%,#ff743b 24% 24.4%,#031126c9 24.4% 75%,#7295b8 75% 75.4%,#102c55e0 75.4%);padding:3vh 0;box-shadow:0 2vh 6vh #0008}
 .live{padding:1vh 0}
 .mid{border:none}
@@ -139,6 +139,13 @@ dialog{border:1px solid #48638a;border-top:6px solid var(--o);border-radius:16px
 nav button{font-size:min(1.12vw,2.2vh)}
 #show footer b{font-size:min(3.15vw,5.6vh)}
 @media(max-width:800px){nav{right:1vw;top:12.5vh}nav button{font-size:13px}#ops{padding:13px}#ops select{max-width:90%}}
+
+main:has(#countdown){background:linear-gradient(180deg,#00132a09 16%,#00122c61 40%,#001229ec 92%),url(broncos-watch.jpg) center 35%/cover;align-content:end;padding-bottom:3vh}
+main:has(#countdown) .match{padding:1.5vh 0}
+main:has(#countdown) .club img{height:15vh}
+main:has(#countdown) .club h3{font-size:min(3vw,5vh)}
+#countdown{font-size:min(7vw,11vh)}
+.hero h1{font-size:min(9vw,16vh);text-shadow:0 4px 20px #011129}
 </style>
 <body><header><div class="row"><img src="paradise-logo.png" alt="Paradise Tavern"><strong>BRONCOS <em>GAME WATCH</em></strong></div><span id="phase"></span><span id="local"></span></header>
 <main id="screen"><h2>Denver Broncos</h2><small>Finding the next matchup…</small></main><video hidden muted playsinline preload="metadata" id="film" src="paradise-logo.mp4"></video>
@@ -396,7 +403,7 @@ function draw(key,p,opp){
  const route=anim('ecg',path('M-70 660Q222 600 242 402T610 122Q880 82 1212 443','none',W,10))
  const pitch=box(0,0,1600,800,url('turf'))+many(14,i=>path('M'+(i*133-90)+' 0L'+(i*195-497)+' 800','none','#f6fff45e',4))+hashes
  const fireworks=(x,y,c)=>cut(x,y,1,anim('wave',many(36,i=>rotate(i*10,0,0,box(-3,80+i%4*29,5,54,c)+circle(0,221+i%3*15,5,W))),-x*.001))
- const crowd='<image class="crowd" href="game-night-6.jpg" width="1600" height="800" preserveAspectRatio="xMidYMid slice"/>'
+ const crowd='<image class="crowd" href="broncos-watch.jpg" width="1600" height="800" preserveAspectRatio="xMidYMid slice"/>'
  const stadiumLabel=(str,c=W)=>line(str,800,722,1210,c,51)
  let bg=N,a=''
  switch(key){
@@ -566,8 +573,8 @@ function render(){
   rotation=setTimeout(nextSlide,slide===2?16000:12000)
   if(slide===2){film.hidden=false;film.currentTime=0;film.play().catch(()=>{if(!film.hidden)nextSlide()});return}
   if(slide===3){screenEl.innerHTML=draw('special',null,opponent);return}
-  if(slide===1){screenEl.innerHTML='<div class="hero" style="background-image:linear-gradient(90deg,#02152c 5%,#03142cb0 51%,transparent),url(game-night-'+[3,6,1][photo++%3]+'.jpg)"><div><h1>Game</h1><h1>Watch</h1><h1>Experience</h1></div></div>';return}
-  screenEl.innerHTML=match('<small>KICKOFF COUNTDOWN</small><div class="clock" id="countdown"></div><small>'+esc(nice(c.date))+'</small>')+'<div style="margin-top:6vh"><h3>Broncos Country　·　Paradise Tavern</h3></div>';tick();return
+  if(slide===1){screenEl.innerHTML='<div class="hero" style="background-image:linear-gradient(90deg,#02152c 5%,#03142cb0 51%,transparent),url(broncos-watch.jpg);background-position:'+[50,22,78][photo++%3]+'% center"><div><h1>Game</h1><h1>Watch</h1><h1>Experience</h1></div></div>';return}
+  screenEl.innerHTML=match('<small>KICKOFF COUNTDOWN</small><div class="clock" id="countdown"></div><small>'+esc(nice(c.date))+'</small>')+'<div style="margin-top:2vh"><h3>Broncos Country　·　Paradise Tavern</h3></div>';tick();return
  }
  const sit=g.situation||{},state=sit.downDistanceText||last?.end?.downDistanceText||'',yd=sit.yardsToEndzone??last?.end?.yardsToEndzone
  const time=s.displayClock||'',period=s.period>4?'OT':'Q'+s.period
